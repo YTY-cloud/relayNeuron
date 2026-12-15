@@ -7,7 +7,7 @@
   <img src="docs/images/shadow.png" width="52" alt="旁审">
   <h1>relayNeuron Local</h1>
   <p>把你常用的 AI 模型组成一支开发小队，在 Windows 或 Mac 上看它们接手需求、写代码、跑测试、交叉评审。</p>
-  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.6.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
+  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.7.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
   <img src="docs/images/handoff.gif" alt="像素办公室里，开发成员分别把同一份提交交给主审和旁审" width="650">
   <p><sub>点击办公室里的 Bot 就能私聊。右侧的交接记录可以回放，回放不调用模型。</sub></p>
 </div>
@@ -18,13 +18,17 @@
 
 | 系统与芯片                 | 安装包                                                                                                                               | 校验文件                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/relayNeuron-Local-1.6.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/SHA256-Windows-x64.txt) |
-| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/relayNeuron-Local-1.6.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/SHA256.txt)                         |
-| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/relayNeuron-Local-1.6.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/SHA256-x64.txt)                 |
+| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/relayNeuron-Local-1.7.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/SHA256-Windows-x64.txt) |
+| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/relayNeuron-Local-1.7.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/SHA256.txt)                         |
+| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/relayNeuron-Local-1.7.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/SHA256-x64.txt)                 |
 
 **Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。首版尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「团队配置」选择「一键添加全部」。
 
 这里提供安装包、使用指南和[问题反馈](https://github.com/YTY-cloud/relayNeuron/issues)。GitHub 自动生成的 Source code 压缩包只包含公开文档和配图。反馈时请勿提交密钥、私有仓库地址、聊天记录或未经脱敏的截图。
+
+## 不知道该选哪些代码？
+
+在「仓库与测试」选择一个项目父目录，就能检索其中的多个 Git 仓库。可以先问「这个目录里有哪些项目」，也可以直接描述需求。应用在本机按关键词推荐代码，聊天时可以查看、取消勾选或仅发消息。AutoDev 会先确认唯一开发仓库，其他项目只作参考。[查看使用方法](docs/GUIDE.md#library)
 
 ## 先试一件小事
 
