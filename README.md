@@ -6,20 +6,23 @@
   <img src="docs/images/primary.png" width="52" alt="主审">
   <img src="docs/images/shadow.png" width="52" alt="旁审">
   <h1>relayNeuron Local</h1>
-  <p>把你常用的 AI 模型组成一支开发小队，在 Mac 上看它们接手需求、写代码、跑测试、交叉评审。</p>
-  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.5.3"><strong>下载 macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
+  <p>把你常用的 AI 模型组成一支开发小队，在 Windows 或 Mac 上看它们接手需求、写代码、跑测试、交叉评审。</p>
+  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.6.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
   <img src="docs/images/handoff.gif" alt="像素办公室里，开发成员分别把同一份提交交给主审和旁审" width="650">
   <p><sub>点击办公室里的 Bot 就能私聊。右侧的交接记录可以回放，回放不调用模型。</sub></p>
 </div>
 
 ## 下载与升级
 
-**1.5.2 及更早版本需要手动更新一次。** 发布仓库已迁移，旧版的「检查更新」无法识别新仓库。请先退出旧版本，保留原数据目录，用新应用替换原应用。安装 1.5.3 后可继续在应用内检查后续版本。
+**1.5.2 及更早版本需要手动更新一次。** 发布仓库已迁移，旧版的「检查更新」无法识别新仓库。请先退出旧版本，保留原数据目录，用新应用替换原应用。安装新版后可继续在应用内检查后续版本。
 
-| Mac 类型             | 安装包                                                                                                                     | 校验文件                                                                                           |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.5.3/relayNeuron-Local-1.5.3-macOS-arm64.zip) | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.5.3/SHA256.txt)         |
-| Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.5.3/relayNeuron-Local-1.5.3-macOS-x64.zip)     | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.5.3/SHA256-x64.txt) |
+| 系统与芯片                 | 安装包                                                                                                                               | 校验文件                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/relayNeuron-Local-1.6.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/SHA256-Windows-x64.txt) |
+| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/relayNeuron-Local-1.6.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/SHA256.txt)                         |
+| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/relayNeuron-Local-1.6.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.6.0/SHA256-x64.txt)                 |
+
+**Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。首版尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「团队配置」选择「一键添加全部」。
 
 这里提供安装包、使用指南和[问题反馈](https://github.com/YTY-cloud/relayNeuron/issues)。GitHub 自动生成的 Source code 压缩包只包含公开文档和配图。反馈时请勿提交密钥、私有仓库地址、聊天记录或未经脱敏的截图。
 
@@ -34,9 +37,9 @@
 | 跑完第一次自动开发           | [跟着示例修一个加法函数](docs/GUIDE.md#first-run)，检查测试结果和本地提交 |
 | 了解模型出错后会发生什么     | [配置备用模型、检查断点并继续](docs/GUIDE.md#recovery)                    |
 
-请下载文件名含 **macOS** 的 ZIP，解压后只有 **relayNeuron Local.app**。启动后在菜单栏选择「帮助 → 使用指南」可离线阅读。系统要求为 **macOS 13.5 及以上**。在「 → 关于本机」中查看芯片，Apple M 系列用 `arm64`，Intel 处理器用 `x64`。Intel 版通过 Rosetta 验证，尚未在 Intel 真机验证。应用仅做了本地签名，尚未通过 Apple 公证。若系统拦截，请等待公证版本。可直接从本页上方的下载链接获取安装包，无需登录 GitHub。
+**Mac 用户**　请下载文件名含 **macOS** 的 ZIP，解压后只有 **relayNeuron Local.app**。启动后在菜单栏选择「帮助 → 使用指南」可离线阅读。系统要求为 **macOS 13.5 及以上**。在「 → 关于本机」中查看芯片，Apple M 系列用 `arm64`，Intel 处理器用 `x64`。Intel 版通过 Rosetta 验证，尚未在 Intel 真机验证。应用仅做了本地签名，尚未通过 Apple 公证。若系统拦截，请等待公证版本。可直接从本页上方的下载链接获取安装包，无需登录 GitHub。
 
-**应用内更新**　从 1.5.3 开始，在「帮助 → 检查更新」或「数据与接入 → 应用更新」点击检查，确认后下载对应芯片的安装包并重启。仅替换应用，保留已保存的配置、聊天、记忆和任务。[升级说明](docs/GUIDE.md#updates)
+**应用内更新**　在「帮助 → 检查更新」或「数据与接入 → 应用更新」点击检查，系统会选择对应平台和芯片的安装包。Mac 确认后重启，Windows 校验后打开安装向导。仅替换应用，保留已保存的配置、聊天、记忆和任务。[升级说明](docs/GUIDE.md#updates)
 
 **一次配置，团队共用**　在「团队配置 → 沿用本机配置」点「一键添加全部」，一次加入检测到的 Claude Code、Codex CLI、Codex 桌面内置和 Antigravity CLI。已添加的工具自动跳过，保留成员绑定。给配置取名后，成员按名称选用。使用 CC Switch 时，先在对应的 Claude Code 或 Codex 中启用方案。新请求跟随当前生效的服务，无须复制密钥。需要固定型号或自定义 API 时选择「手动添加模型」。[查看设置与排错](docs/GUIDE.md#local-cli)
 
