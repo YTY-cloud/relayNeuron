@@ -7,22 +7,28 @@
   <img src="docs/images/shadow.png" width="52" alt="旁审">
   <h1>relayNeuron Local</h1>
   <p>把你常用的 AI 模型组成一支开发小队，在 Windows 或 Mac 上看它们接手需求、写代码、跑测试、交叉评审。</p>
-  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.7.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
+  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.8.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
   <img src="docs/images/handoff.gif" alt="像素办公室里，开发成员分别把同一份提交交给主审和旁审" width="650">
   <p><sub>点击办公室里的 Bot 就能私聊。右侧的交接记录可以回放，回放不调用模型。</sub></p>
 </div>
 
 ## 下载与升级
 
+**1.8.0 正式版**　[更新日志](docs/GUIDE.md#release-180) · [组队 Skill 下载](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/relayneuron-team.zip) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [工作流编辑器](docs/GUIDE.md#workflow)
+
+首次使用可直接选双人或三人模板。想让 AI 帮你分工，就把 Skill 交给它，说明人数和可用的模型。回到应用点「团队 → 导入 AI 组队方案」，先预览再保存。新团队单独存放，原有团队和聊天保留。
+
+![新版工作区与像素小队](docs/images/home.png)
+
 **1.5.2 及更早版本需要手动更新一次。** 发布仓库已迁移，旧版的「检查更新」无法识别新仓库。请先退出旧版本，保留原数据目录，用新应用替换原应用。安装新版后可继续在应用内检查后续版本。
 
 | 系统与芯片                 | 安装包                                                                                                                               | 校验文件                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/relayNeuron-Local-1.7.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/SHA256-Windows-x64.txt) |
-| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/relayNeuron-Local-1.7.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/SHA256.txt)                         |
-| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/relayNeuron-Local-1.7.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.7.0/SHA256-x64.txt)                 |
+| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/relayNeuron-Local-1.8.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/SHA256-Windows-x64.txt) |
+| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/relayNeuron-Local-1.8.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/SHA256.txt)                         |
+| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/relayNeuron-Local-1.8.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.8.0/SHA256-x64.txt)                 |
 
-**Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。首版尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「团队配置」选择「一键添加全部」。
+**Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。此版本尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「团队配置」选择「一键添加全部」。
 
 这里提供安装包、使用指南和[问题反馈](https://github.com/YTY-cloud/relayNeuron/issues)。GitHub 自动生成的 Source code 压缩包只包含公开文档和配图。反馈时请勿提交密钥、私有仓库地址、聊天记录或未经脱敏的截图。
 
@@ -32,7 +38,7 @@
 
 ## 先试一件小事
 
-**一个模型就能开始。** 选「个人开发」，给搭档绑定已登录的 Codex CLI、Claude Code 或 Antigravity CLI（agy），也可以用兼容 Chat Completions 或 Anthropic Messages 的 API。开发与主审可以由同一个成员分两次独立请求完成。需要对照不同模型的判断时，再加一位旁审。
+**一个模型就能开始。** 选「个人开发」，给搭档绑定已登录的 Codex CLI、Claude Code 或 Antigravity CLI（agy），也可以用兼容 Chat Completions 或 Anthropic Messages 的 API。已有自己的 Agent 时，点「团队配置 → 接入 Agent」，选择[通用 CLI 或本机 ACP](docs/GUIDE.md#external-agent)。开发与主审可以由同一个成员分两次独立请求完成。需要对照不同模型的判断时，再加一位旁审。
 
 | 你想做什么                   | 从哪里开始                                                                |
 | ---------------------------- | ------------------------------------------------------------------------- |
@@ -45,7 +51,7 @@
 
 **应用内更新**　在「帮助 → 检查更新」或「数据与接入 → 应用更新」点击检查，系统会选择对应平台和芯片的安装包。Mac 确认后重启，Windows 校验后打开安装向导。仅替换应用，保留已保存的配置、聊天、记忆和任务。[升级说明](docs/GUIDE.md#updates)
 
-**一次配置，团队共用**　在「团队配置 → 沿用本机配置」点「一键添加全部」，一次加入检测到的 Claude Code、Codex CLI、Codex 桌面内置和 Antigravity CLI。已添加的工具自动跳过，保留成员绑定。给配置取名后，成员按名称选用。使用 CC Switch 时，先在对应的 Claude Code 或 Codex 中启用方案。新请求跟随当前生效的服务，无须复制密钥。需要固定型号或自定义 API 时选择「手动添加模型」。[查看设置与排错](docs/GUIDE.md#local-cli)
+**一次配置，团队共用**　在「团队配置 → 沿用本机配置」点「一键添加全部」，分别添加检测到的 Claude Code、Claude Desktop 第三方网关、Codex 和 Antigravity 的可用入口。终端和桌面来源分开命名。保留已有配置与成员绑定。使用 CC Switch 时，先在对应的 Claude Code 或 Codex 中启用方案。需要固定型号或自定义 API 时选择「手动添加模型」。[查看设置与排错](docs/GUIDE.md#local-cli)
 
 ## 一支小队如何交接
 
@@ -71,8 +77,10 @@
 | [![群聊中同时邀请两位成员](docs/images/team-chat.png)](docs/images/team-chat.png) | [![任务进度与审查结果](docs/images/task.png)](docs/images/task.png)             |
 | **双审记录**                                                                      | **四层记忆**                                                                    |
 | [![按同一仓库、提交和轮次对比](docs/images/reviews.png)](docs/images/reviews.png) | [![个人、项目、需求与成员笔记](docs/images/memory.png)](docs/images/memory.png) |
+| **协作记录** | **工作流编辑器** |
+| [![按成员与步骤汇总进度](docs/images/activity.png)](docs/images/activity.png) | [![编辑交付工作流](docs/images/workflow.png)](docs/images/workflow.png) |
 
-上图使用演示数据。点击小图可查看原图。更多截图见[完整指南](docs/GUIDE.md)，包括模型下拉框、备用路由、夜景办公室和恢复确认。
+上图使用演示数据。点击小图可查看原图。更多截图见[完整指南](docs/GUIDE.md)，包括组队预览、排队和打断、夜景办公室和恢复确认。
 
 ### 一次真实项目试跑
 
@@ -82,6 +90,6 @@
 
 - 本地保存配置和历史。调用模型时会把相关消息、适用记忆、你选择的源码及测试反馈发给相应服务。模型账户和费用由你管理。
 - 任务从已提交的 Git HEAD 创建独立工作树。测试会运行项目代码和模型生成的代码，工作树不提供系统沙箱。只在可信项目上运行，先检查发送范围与测试命令。
-- 当前交付终点是本地分支。应用不会自动推送、合并或发布。当前版本不提供生产部署或跨设备同步，长时间运行的可靠性仍需验证。
+- 本地开发和隔离演练止于本地分支。选择文件对接时，外部程序可以根据交接请求执行真实操作。使用前请核对程序权限和发送范围。当前版本不内置企业部署服务或跨设备同步。
 
 [MIT 许可证](LICENSE) · [第三方声明](resources/relayneuron/THIRD-PARTY-NOTICE.txt)
