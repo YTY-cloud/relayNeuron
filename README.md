@@ -7,16 +7,20 @@
   <img src="docs/images/shadow.png" width="52" alt="旁审">
   <h1>relayNeuron Local</h1>
   <p>把你常用的 AI 模型组成一支开发小队，在 Windows 或 Mac 上看它们接手需求、写代码、跑测试、交叉评审。</p>
-  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.9.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
+  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.10.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
   <img src="docs/images/handoff.gif" alt="像素办公室里，开发成员分别把同一份提交交给主审和旁审" width="650">
   <p><sub>点击办公室里的 Bot 就能私聊。右侧的交接记录可以回放，回放不调用模型。</sub></p>
 </div>
 
 ## 下载与升级
 
-**1.9.0 正式版**　[更新日志](docs/GUIDE.md#release-190) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [工作流编辑器](docs/GUIDE.md#workflow)
+**1.10.0 正式版**　[更新日志](docs/GUIDE.md#release-1100) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [工作流编辑器](docs/GUIDE.md#workflow)
 
-首次使用可以直接选择双人或三人模板。进入「模型」配置本机服务，在「小队」中邀请助手并分配岗位。主群用于聊天，未结束的需求话题自动置顶。日常对话中的记忆建议由你集中确认。本次发行不附带 Skill，使用 App 无需安装 Skill。
+首次使用可以直接选择双人或三人模板。进入「模型」配置本机服务，在「小队」中邀请助手并分配岗位。主群用于聊天，未结束的需求话题自动置顶。日常对话中的记忆建议由你集中确认。使用 App 无需安装 Skill。想让 AI 协助配置，可以单独下载下方的四个 Skill。
+
+**[四个 Skill](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Skills-1.10.0.zip)** · [App 操作手册与 Skill 使用指南（含四个 Skill）](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Guides-1.10.0.zip) · [全部平台离线安装包及手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Full-1.10.0.zip)
+
+在已授权的项目目录里，App 会按需求识别仓库，无法确定时再请你选择。启动前可选择原生 Agent 或托管执行。原生工具可以读取完整的仓库快照，使用现有的 Skill 和 MCP。请核对项目与工具权限。普通 API 继续使用托管模式。
 
 ![新版工作区与像素小队](docs/images/home.png)
 
@@ -24,9 +28,9 @@
 
 | 系统与芯片                 | 安装包                                                                                                                               | 校验文件                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.9.0/relayNeuron-Local-1.9.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.9.0/SHA256-Windows-x64.txt) |
-| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.9.0/relayNeuron-Local-1.9.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.9.0/SHA256.txt)                         |
-| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.9.0/relayNeuron-Local-1.9.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.9.0/SHA256-x64.txt)                 |
+| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Local-1.10.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/SHA256-Windows-x64.txt) |
+| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Local-1.10.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/SHA256.txt)                         |
+| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Local-1.10.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/SHA256-x64.txt)                 |
 
 **Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。此版本尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「模型」选择「一键添加全部」。
 
