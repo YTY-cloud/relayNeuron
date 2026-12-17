@@ -7,24 +7,28 @@
   <img src="docs/images/shadow.png" width="52" alt="旁审">
   <h1>relayNeuron Local</h1>
   <p><strong>本地优先的多 Agent 协作框架，提供 Windows 和 macOS 桌面应用。</strong></p>
-  <p>把你已有的 AI 组成研发小队。它们分工做方案、写代码、交叉评审，relayNeuron 负责交接、跑测试，交给你一个可验收的本地分支。</p>
-  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.10.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
-  <p><a href="#设计理念">设计理念与架构</a>　·　<a href="#一支小队如何交接">岗位与执行流程</a>　·　<a href="#先试一件小事">第一次试跑</a></p>
+  <p>把你已有的 AI 组成研发小队。它们分工做方案、写代码、交叉评审，relayNeuron 负责任务交接、组织复核、保留每轮证据。</p>
+  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v1.13.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
+  <p><a href="docs/GUIDE.md#agent-start">Agent 自主执行</a>　·　<a href="docs/GUIDE.md#verification">验收与证据</a>　·　<a href="#architecture">设计理念与架构</a>　·　<a href="#handoff">岗位与执行流程</a>　·　<a href="#first-steps">第一次试跑</a></p>
 </div>
 
 用 Codex 写代码、用 Claude Code 做评审时，你可能得在两个窗口之间反复复制需求、代码差异和测试日志。**在 relayNeuron 里，你定目标、确认范围，小队按分工接手。** 主审要求修改时，框架会把具体意见交回开发，改完重新测试、送审。
+
+<a id="architecture"></a>
 
 ## 设计理念
 
 **模型可以换，Bot 可以复用，岗位由小队决定。** Bot 是你给 AI 助手设置的身份。比如在快修小队里，让小麦（Codex）改代码，小蓝（Claude Code）把关。组建功能小队时，邀请这两位，再加上小紫（Antigravity）设计方案和测试用例。每个岗位用哪个 AI，由你选择。
 
 - **每队一套工作流。** 同一个 Bot 可以加入多个小队。私聊能跨队查进度，只有本队成员能执行本队需求。
-- **每条需求独立处理。** 主群留给日常讨论，未结束的话题自动置顶。并行开发时，各条需求有独立的话题、工作树和评审记录。
+- **每条需求独立处理。** 主群留给日常讨论，未结束的话题自动置顶。并行开发时，各条需求有独立的话题、任务目录和评审记录。
 - **经验按范围复用。** 需求自动记录目标、确认结论和进度。日常对话提炼出的长期记忆建议由你确认。Bot 换绑模型后仍保留自己的私有记忆。
 
-用桌面 App 就能完成配置。也可以让 AI 通过[配套 Skill](#下载与升级) 帮你接入模型、组建小队、配置项目和提交需求。你可以指定小队，或让需求 Skill 按复杂度选队。
+用桌面 App 就能完成配置。也可以让 AI 通过[配套 Skill](#downloads) 帮你接入模型、组建小队、配置项目和提交需求。你可以指定小队，或让需求 Skill 按复杂度选队。
 
 ![整体架构图。模型绑定到全局 Bot，同一 Bot 可加入快修和功能小队。各队按自己的工作流处理独立需求，按范围读取记忆。](docs/images/architecture.png)
+
+<a id="handoff"></a>
 
 ## 一支小队如何交接
 
@@ -41,21 +45,25 @@
 | 主审 | 先审方案，再核对代码差异和测试结果，决定通过或退回。 |
 | 旁审 | 独立找反例，例如来源字段为空字符串时会怎样。独有发现交给你核实。 |
 
-**relayNeuron 负责验证实际结果。** 支持原生执行的 Agent 可以用自己的工具、Skill 和 MCP 在独立工作树里改代码。普通 API 模型返回修改内容，由 App 校验并写入。两种方式都由框架检查 Git 差异、运行选定的测试，通过后才创建本地提交。
+**原生 Agent 自主执行。** 无需绑定仓库。开发成员用自己的工具、Skill 和 MCP 定位项目、阅读规范、隔离改动并执行测试。relayNeuron 调度成员并标明每份回执的来源。普通 API 或需要 App 实测时使用下图的托管流程。
 
 ![本地开发流程图。方案有缺口退回设计，测试失败或主审退回交给开发整改，主审和旁审独立看同一提交，最后由你验收。](docs/images/development-flow.png)
 
-测试失败或主审退回时，开发会在轮次上限内继续修复。**本地开发模式只生成本地分支和提交**，你可以检查每一轮记录，再决定是否合并或发布。[查看断点恢复和重试规则](docs/GUIDE.md#recovery)
+测试失败或主审退回时，开发会在轮次上限内继续修复。**托管的本地开发模式只生成本地分支和提交**，你可以检查每一轮记录，再决定是否合并或发布。[查看断点恢复和重试规则](docs/GUIDE.md#recovery)
+
+<a id="downloads"></a>
 
 ## 下载与升级
 
-**1.10.0 正式版**　[更新日志](docs/GUIDE.md#release-1100) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [工作流编辑器](docs/GUIDE.md#workflow)
+**1.13.0 正式版**　[工作流与启动方式](docs/GUIDE.md#workflow) ·　[聊天与需求附件](docs/GUIDE.md#attachments) ·　[对话工具和客户端回执](docs/GUIDE.md#chat-tools) ·　[交付规则与使用方式](docs/GUIDE.md#verification)
+
+[本版更新](docs/GUIDE.md#release-1130) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [附加资源校验值](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/SHA256-Extras.txt)
 
 首次使用可以直接选择双人或三人模板。进入「模型」配置本机服务，在「小队」中邀请助手并分配岗位。主群用于聊天，未结束的需求话题自动置顶。日常对话中的记忆建议由你集中确认。使用 App 无需安装 Skill。想让 AI 协助配置，可以单独下载下方的四个 Skill。
 
-**[四个 Skill](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Skills-1.10.0.zip)** · [App 操作手册与 Skill 使用指南（含四个 Skill）](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Guides-1.10.0.zip) · [全部平台离线安装包及手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Full-1.10.0.zip)
+**[四个 Skill](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/relayNeuron-Skills-1.13.0.zip)** · [App 操作手册与 Skill 使用指南（含四个 Skill）](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/relayNeuron-Guides-1.13.0.zip) · [全部平台离线安装包及手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/relayNeuron-Full-1.13.0.zip)
 
-在已授权的项目目录里，App 会按需求识别仓库，无法确定时再请你选择。启动前可选择原生 Agent 或托管执行。原生工具可以读取完整的仓库快照，请核对项目与工具权限。
+在「小队 → 设置 → 工作流」查看步骤和负责人。默认手动确认后自动执行。原生 Agent 可自行识别项目。选择托管或分仓开发时，请先核对仓库、文件和测试范围。
 
 ![新版工作区与像素小队](docs/images/home.png)
 
@@ -63,9 +71,9 @@
 
 | 系统与芯片                 | 安装包                                                                                                                               | 校验文件                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Local-1.10.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/SHA256-Windows-x64.txt) |
-| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Local-1.10.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/SHA256.txt)                         |
-| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/relayNeuron-Local-1.10.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.10.0/SHA256-x64.txt)                 |
+| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/relayNeuron-Local-1.13.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/SHA256-Windows-x64.txt) |
+| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/relayNeuron-Local-1.13.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/SHA256.txt)                         |
+| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/relayNeuron-Local-1.13.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v1.13.0/SHA256-x64.txt)                 |
 
 **Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。此版本尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「模型」选择「一键添加全部」。
 
@@ -74,6 +82,8 @@
 ## 不知道该选哪些代码？
 
 在「仓库与测试」选择一个项目父目录，就能检索其中的多个 Git 仓库。可以先问「这个目录里有哪些项目」，也可以直接描述需求。应用在本机按关键词推荐代码，聊天时可以查看、取消勾选或仅发消息。单仓开发时其他项目只作参考，跨仓需求可以分别确认各仓库的文件和测试方式。[查看使用方法](docs/GUIDE.md#library)
+
+<a id="first-steps"></a>
 
 ## 先试一件小事
 
@@ -121,7 +131,7 @@
 ## 运行前需要知道
 
 - 本地保存配置和历史。调用模型时会把相关消息、适用记忆、你选择的源码及测试反馈发给相应服务。模型账户和费用由你管理。
-- 任务从已提交的 Git HEAD 创建独立工作树。测试会运行项目代码和模型生成的代码，工作树不提供系统沙箱。只在可信项目上运行，先检查发送范围与测试命令。
+- 托管任务从已提交的 Git HEAD 创建独立工作树。测试会运行项目代码和模型生成的代码，工作树不提供系统沙箱。只在可信项目上运行，先检查发送范围与测试命令。
 - 本地开发和隔离演练止于本地分支。选择文件对接时，外部程序可以根据交接请求执行真实操作。使用前请核对程序权限和发送范围。当前版本不内置企业部署服务或跨设备同步。
 
 [MIT 许可证](LICENSE) · [第三方声明](resources/relayneuron/THIRD-PARTY-NOTICE.txt)
