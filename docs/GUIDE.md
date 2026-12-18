@@ -2,11 +2,21 @@
 
 [返回首页](../README.md) · [首次开发](#first-run) · [中断恢复](#recovery) · [常见问题](#trouble)
 
-这份指南适用于 2.0.1。截图来自独立演示配置，团队名、聊天、路径、进度和费用均为示例。你第一次打开时可以完全自己配置，不需要准备六个模型。
+这份指南适用于 2.1.0。截图来自独立演示配置，团队名、聊天、路径、进度和费用均为示例。你第一次打开时可以完全自己配置，不需要准备六个模型。
+
+<a id="release-210"></a>
+
+## 2.1.0 工作流与原生客户端
+
+- **中途追问**。在对应的需求话题或工作台补充信息，确认当前节点和接手人。补充信息、授权操作、等待审批和等待执行结果分别处理。撤销追问不会撤回已经发生的外部操作。
+- **外部回读**。恢复时先让原生客户端只读查询原记录。需要工具事件能证明结果、标识和适用范围一致。仅有文字说明或模型自报的成功状态会保持暂停。审批通过后仍可能需要等待执行完成。若客户端只能返回文本，请改用可回传工具事件的接入方式并核对原记录，避免重复投递。
+- **前置与并行**。根据约束设置阻塞阶段。可以与开发并行的工作在交付前汇合，后续跟进可单独安排。同目录的写入节点串行核验，减少误认其他节点产物的风险。
+- **文件验收**。在自定义写入节点通过配置声明 `expectedFiles` 或 `artifacts`，例如 `"expectedFiles": ["out/report.txt", "out/summary.csv"]`。路径相对于本次工作目录。默认要求每份文件非空且为本次新增或内容发生变化。只有允许沿用已有产物时才设 `allowReuseExisting`。旧节点没有清单时仅能对照实际变化和指令中出现的文件路径，无法判断所有输入与输出角色。
+- **权限与身份**。本机程序及参数需确认信任。工作树支持操作级、逐次工具确认和原生权限托管。工作树提供目录及分支隔离，不能替代系统沙箱。外部变更仍按已授权范围执行。实际可用的记忆、工具、会话续接和模型信息取决于客户端及其授权。
 
 <a id="release-201"></a>
 
-## 2.0.1 版本与验收证据
+## 升级与版本验收证据
 
 升级前退出旧应用，备份数据目录。安装后核对小队和模型，再从原需求话题继续。四个 Skill 需要单独更新。原生客户端的账号、工具和权限由用户在各客户端配置。
 
@@ -14,7 +24,7 @@
 
 ## 2.0.0 架构重构：回归原生 Agent 自治与通用协作框架
 
-relayNeuron 2.0 回归最核心的产品理念：**框架本身没有自己的 AI，只做多 Agent 组织、通用工作流编排、上下文隔离、自动交接与客观举证；原生 Agent（Claude Code、Codex、Antigravity、ACP 等）完整保留自己的模型、长期记忆、Skill、MCP 和工具能力。**
+relayNeuron 2.0 回归最核心的产品理念：**框架本身没有自己的 AI，只做多 Agent 组织、通用工作流编排、上下文隔离、自动交接与客观举证；原生 Agent（Claude Code、Codex、Antigravity、ACP 等）按客户端实际支持的范围使用自己的模型、长期记忆、Skill、MCP 和工具。**
 
 - **纯 API 模型边界明确**：普通兼容 API 与第三方 Messages 网关仅用于聊天、方案设计、独立审查和辅助分析；已彻底移除框架代写代码（`writeChanges`），开发实现统一交由原生 Agent 在独立 Git Worktree（`relayneuron/<runId>` 分支）或自主目录内完成。
 - **统一工作空间模式（代码 + 非代码协作）**：显式区分 `worktree`、`agent-managed` 与 `non-repo` 三种模式。非代码协作任务无需连接 Git 仓库，直接分配独立工作目录，产物以 `artifactDigest` 标识且 `gitCommitSha` 为 `null`（绝不伪造 Git SHA）。
@@ -179,7 +189,7 @@ ACP 操作完成后会另开只读会话，核对目标、环境、操作编号�
 3. 仓库助手「在已授权的项目目录确认测试命令和可用工具，说明能拿到什么证据。」
 4. 需求助手「帮我把验收标准逐条写清，关联能确认的测试名称，选队预览。建单后只查状态，不替我确认交付。」
 
-请使用与 App 配套的 [2.0.1 Skill 和手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.0.1/relayNeuron-Guides-2.0.1.zip)。下文历史发行链接只对应标注的旧版本。升级前备份原应用、Skill 和数据目录，关闭正在运行的任务和窗口后替换应用，保留原数据路径。
+请使用与 App 配套的 [2.1.0 Skill 和手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.0/relayNeuron-Guides-2.1.0.zip)。下文历史发行链接只对应标注的旧版本。升级前备份原应用、Skill 和数据目录，关闭正在运行的任务和窗口后替换应用，保留原数据路径。
 
 ## 1　安装与升级
 
@@ -189,8 +199,8 @@ ACP 操作完成后会另开只读会话，核对目标、环境、操作编号�
 
 本版面向 64 位 Intel 或 AMD 电脑，尚未在 Windows 真机验证安装、启动、CLI 对话或升级。不提供 32 位或 Windows ARM 原生包。
 
-1. 在「设置 → 系统 → 系统信息」确认是 x64 处理器。从 [发行页](https://github.com/YTY-cloud/relayNeuron/releases) 下载 `relayNeuron-Local-2.0.1-Windows-x64-Setup.exe` 和 `SHA256-Windows-x64.txt`。
-2. 在下载目录打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 .\relayNeuron-Local-2.0.1-Windows-x64-Setup.exe`，逐位对照校验文件。校验不一致时不要运行。
+1. 在「设置 → 系统 → 系统信息」确认是 x64 处理器。从 [发行页](https://github.com/YTY-cloud/relayNeuron/releases) 下载 `relayNeuron-Local-2.1.0-Windows-x64-Setup.exe` 和 `SHA256-Windows-x64.txt`。
+2. 在下载目录打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 .\relayNeuron-Local-2.1.0-Windows-x64-Setup.exe`，逐位对照校验文件。校验不一致时不要运行。
 3. 双击 EXE，按当前用户安装，完成后从开始菜单启动。安装程序没有 Authenticode 代码签名。系统如提示未知发布者或阻止执行，请停止安装并联系管理员。不要关闭系统防护。
 4. 选择团队模板。仅聊天可以使用已登录的本机 CLI 或兼容 API。要用 AutoDev，请安装 Git for Windows 和项目所需的测试工具，确认终端可执行 `git --version`。通过 npm 安装的 CLI 还需要可用的 Node.js。工具安装或 PATH 修改后，重启应用。
 5. 在「模型 → 沿用本机配置」点击「一键添加全部」。支持原生 EXE 及常规 npm 安装的 Claude Code、Codex CLI。通过 CC Switch 切换已生效方案后，下一次请求跟随对应 CLI。桌面内置 CLI 仅在可识别安装目录时显示，未找到时可使用终端版。用 Ctrl + J 搜索会话。
@@ -203,8 +213,8 @@ ACP 操作完成后会另开只读会话，核对目标、环境、操作编号�
 
 | 关于本机     | 应用安装包                                | 校验文件         |
 | ------------ | ----------------------------------------- | ---------------- |
-| Apple M 系列 | `relayNeuron-Local-2.0.1-macOS-arm64.zip` | `SHA256.txt`     |
-| Intel 处理器 | `relayNeuron-Local-2.0.1-macOS-x64.zip`   | `SHA256-x64.txt` |
+| Apple M 系列 | `relayNeuron-Local-2.1.0-macOS-arm64.zip` | `SHA256.txt`     |
+| Intel 处理器 | `relayNeuron-Local-2.1.0-macOS-x64.zip`   | `SHA256-x64.txt` |
 
 1. 打开 [发行页](https://github.com/YTY-cloud/relayNeuron/releases)，按上表在 Assets 中选择对应安装包与校验文件。源码压缩包不含可直接启动的应用。
 2. 将两个文件放在同一个文件夹，在该目录打开终端。Apple 芯片执行 `shasum -a 256 -c SHA256.txt`，Intel 执行 `shasum -a 256 -c SHA256-x64.txt`。看到文件名和 `OK` 后解压，把 **relayNeuron Local.app** 拖到「应用程序」。解压后应只有这一个应用。启动后点菜单栏「帮助 → 使用指南」即可打开随包附带的离线教程。
