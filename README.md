@@ -5,10 +5,10 @@
   <img src="docs/images/build.png" width="52" alt="开发">
   <img src="docs/images/primary.png" width="52" alt="主审">
   <img src="docs/images/shadow.png" width="52" alt="旁审">
-  <h1>relayNeuron Local 2.1.1</h1>
+  <h1>relayNeuron Local 2.2.0</h1>
   <p><strong>本地优先的通用多 Agent 协作框架，提供 Windows 和 macOS 桌面应用。</strong></p>
   <p>relayNeuron 本身没有自己的 AI。把你已经培养好的 Codex、Claude Code、Antigravity、ACP 等原生 Agent 接入进来，按各客户端的配置和授权使用模型、记忆、Skill、MCP 和工具；框架专注小队组织、通用 DAG 编排、上下文隔离、自动交接与客观举证。</p>
-  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v2.1.1"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
+  <p><a href="https://github.com/YTY-cloud/relayNeuron/releases/tag/v2.2.0"><strong>下载 Windows / macOS 正式版</strong></a>　·　<a href="docs/GUIDE.md">图文使用指南</a>　·　<a href="resources/relayneuron/README.md">执行与数据说明</a></p>
   <p><a href="docs/GUIDE.md#agent-start">Agent 自主执行</a>　·　<a href="docs/GUIDE.md#verification">验收与证据</a>　·　<a href="#architecture">设计理念与架构</a>　·　<a href="#handoff">岗位与执行流程</a>　·　<a href="#first-steps">第一次试跑</a></p>
 </div>
 
@@ -26,7 +26,7 @@
 - **团队规则与客观举证。** 双层自建长期记忆已退役（`memory-bank.json` 严格只读归档，支持原生存盘导出 Markdown）；测试解析严格要求真实可执行且非空、非全跳过的通过记录，支持协议见证 Shell 测试、可选红绿独立验证、真实 Git Diff 爆炸半径分析与结构化工具回读 Witness；外部写入统一由 `ExternalActions` 持久化幂等账本保护。
 - **可选统一本地 MCP Server 与可选适配器解耦。** 内置 `bin/relayneuron-mcp.cjs` 标准 stdio MCP 服务（含乐观并发写入与幂等键），企业/测试环境交付能力作为可选适配器挂载，普通本地编码与非代码协作无需加载任何企业插件。
 
-### 2.1.1 能力与边界
+### 2.2.0 能力与边界
 
 | 能力模块 | 状态 | 说明 |
 | --- | --- | --- |
@@ -70,17 +70,17 @@
 
 ## 下载与升级
 
-**2.1.1 更新**　明确允许写入的 ACP 节点可协商受控工具模式。会话回执分别展示 MCP 授权、连接与本轮调用情况。升级后仍使用你自己的原生客户端与账号。
+**2.2.0 更新**　从「负责人」记录想法，选择自己的 Agent 讨论需求，再确认分配给小队。可以只用本机功能。外部评审需要另外接入并授权。
 
 本版可从验收报告核对已审源提交、合并版本、部署版本和接口验证版本。内置流程在缺少必要的版本回读或版本冲突时停止下游验收。
 
-**2.1.1 正式版**　[工作流与启动方式](docs/GUIDE.md#workflow) ·　[聊天与需求附件](docs/GUIDE.md#attachments) ·　[对话工具和客户端回执](docs/GUIDE.md#chat-tools) ·　[交付规则与使用方式](docs/GUIDE.md#verification)
+**2.2.0 正式版**　[工作流与启动方式](docs/GUIDE.md#workflow) ·　[聊天与需求附件](docs/GUIDE.md#attachments) ·　[对话工具和客户端回执](docs/GUIDE.md#chat-tools) ·　[交付规则与使用方式](docs/GUIDE.md#verification)
 
-[本版更新](docs/GUIDE.md#release-211) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [附加资源校验值](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/SHA256-Extras.txt)
+[本版更新](docs/GUIDE.md#release-220) · [组队与导入步骤](docs/GUIDE.md#team-skill) · [附加资源校验值](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/SHA256-Extras.txt)
 
 首次使用可以直接选择双人或三人模板。进入「模型」配置本机服务，在「小队」中邀请助手并分配岗位。主群用于聊天，未结束的需求话题自动置顶。历史记忆可只读查看和导出，新需求分别保留进度和结论。使用 App 无需安装 Skill。想让 AI 协助配置，可以单独下载下方的四个 Skill。
 
-**[四个 Skill](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/relayNeuron-Skills-2.1.1.zip)** · [App 操作手册与 Skill 使用指南（含四个 Skill）](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/relayNeuron-Guides-2.1.1.zip) · [全部平台离线安装包及手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/relayNeuron-Full-2.1.1.zip)
+**[四个 Skill](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/relayNeuron-Skills-2.2.0.zip)** · [App 操作手册与 Skill 使用指南（含四个 Skill）](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/relayNeuron-Guides-2.2.0.zip) · [全部平台离线安装包及手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/relayNeuron-Full-2.2.0.zip)
 
 在「小队 → 设置 → 工作流」查看步骤和负责人。默认手动确认后自动执行。原生 Agent 可自行识别项目。选择托管或分仓开发时，请先核对仓库、文件和测试范围。
 
@@ -90,9 +90,9 @@
 
 | 系统与芯片                 | 安装包                                                                                                                               | 校验文件                                                                                                           |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/relayNeuron-Local-2.1.1-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/SHA256-Windows-x64.txt) |
-| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/relayNeuron-Local-2.1.1-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/SHA256.txt)                         |
-| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/relayNeuron-Local-2.1.1-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.1.1/SHA256-x64.txt)                 |
+| Windows 10 / 11 x64        | [下载安装程序 .exe](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/relayNeuron-Local-2.2.0-Windows-x64-Setup.exe) | [SHA256-Windows-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/SHA256-Windows-x64.txt) |
+| Mac · Apple 芯片（M 系列） | [下载 arm64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/relayNeuron-Local-2.2.0-macOS-arm64.zip)           | [SHA256.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/SHA256.txt)                         |
+| Mac · Intel 芯片           | [下载 x64 版](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/relayNeuron-Local-2.2.0-macOS-x64.zip)               | [SHA256-x64.txt](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.2.0/SHA256-x64.txt)                 |
 
 **Windows 用户**　请下载文件名含 Windows-x64-Setup 的 EXE，在自己的 Windows 账户下按向导安装。此版本尚未在 Windows 真机完成安装、启动和更新验证，未提供 Authenticode 代码签名，系统可能提示未知发布者。先按[安装指南](docs/GUIDE.md#windows)核对 SHA-256。安装 CLI 后重新打开应用，再去「模型」选择「一键添加全部」。
 
