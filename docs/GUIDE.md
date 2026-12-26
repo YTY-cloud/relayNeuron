@@ -69,11 +69,17 @@ const { feishu } = require('./bin/relayneuron-channel.cjs')
 const channel = event => feishu({ runtime, sourceId, event })
 const onBrief = (event, issue, goal) => channel(event).submit(issue, goal)
 const onConfirmed = (event, issue, shownRevision) => channel(event).confirm(issue, shownRevision)
-const onAnswer = (event, issue, status, text) =>
-  channel(event).answer(issue, status.revision, status.decision, text)
+const onAnswer = (event, issue, shown, text) =>
+  channel(event).answer(issue, shown.revision, shown.decision, text)
 ```
 
 在确认或答复后，宿主用 `channel(event).follow(issue, deliver, {signal, cursor})` 取回变化。回调收到 `{conversation, key, state}`，负责把可对外展示的简要进度送回原会话。宿主应以 key 去重并在发送成功后保存游标。只查一次用 `status(issue)`。应用关闭期间宿主保留待交接事件，下次连接沿用相同事件 ID。仅允许桌面启动时，不需要把可信消息接收连接交给任何外部程序，直接在桌面操作。
+
+发送问题时，宿主按 `key` 去重，把平台返回的消息 ID 与当时的 `state` 一起保存。让 `deliver` 返回 `{ messageId }`，渠道客户端会把回执登记到原需求。如果宿主自行管理发送，可以在获得真实回执后调用 `channel(event).delivered({key, state, messageId})`。重试同一条投递时沿用原消息 ID。
+
+收到答复时，取用户实际引用的消息对应的状态作为上例的 `shown`，不要用临时查询的最新问题替换它。保留平台原消息的 `parent_id`、`root_id` 和 `create_time`。通用接收端传入 `replyTo` 与原始 `sentAt`（毫秒）。换版或同一需求出现多条问题后，`requiresReplyTo` 会提示用户引用要回复的那条问题。无法核对引用时，在原需求中处理。`waitingInApp` 表示桌面仍有待答事项，宿主继续跟进进度。
+
+提交、确认和追问时也要保留原发送时间。首次收到换版后的追问时，用原始版本或同一渠道确认后的时间核对归属。桌面确认没有可比较的渠道确认时间，这种追问可引用已送达的问题或带上原消息对应的版本。重试时不要替换成当前时间或当前版本。
 
 要把 HUD 回复送回原话题，可信宿主在上述 `follow` 选项中加入 `onDesktopReply(message, state)`。宿主用已核验的会话和 `state.issue` 定位原话题，使用 `message.id` 去重，将 `message.text` 作为桌面答复送达。只有拿到平台回执并保存去重记录后才返回 `true`。返回 `false` 会保留待送达的回复。不要把它重新作为用户输入提交。宿主重连时对仍在等待答复或有待回传内容的原单继续调用 `follow`，沿用原游标。
 
