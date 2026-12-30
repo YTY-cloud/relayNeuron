@@ -2,7 +2,17 @@
 
 [返回首页](../README.md) · [首次开发](#first-run) · [中断恢复](#recovery) · [常见问题](#trouble)
 
-这份指南对应 2.3.13 正式版。截图来自独立演示配置，团队名、聊天、路径、进度和费用均为示例。你第一次打开时可以完全自己配置，不需要准备六个模型。
+这份指南对应 2.3.14 正式版。截图来自独立演示配置，团队名、聊天、路径、进度和费用均为示例。你第一次打开时可以完全自己配置，不需要准备六个模型。
+
+<a id="release-2314"></a>
+
+## 2.3.14 升级提示
+
+- **前置核查、协作缺口上报与负责人自主补派**：成员执行前发现前置条件、权限、环境或输入缺口时，可直接结构化上报给负责人，由负责人自主判断是否补派任务、等待同伴或交由用户确认，不再误判为普通完成或静默丢失缺口；支持基于真实状态判断并发交付并做原子化状态提交保护，避免竞态覆盖。
+- **同伴等待自动单次唤醒与独立待办汇总**：等待其他任务或外部条件时，条件满足后自动单次唤醒并续接执行（不重复触发、不唤醒已取消任务）；所有需用户关注的待办事项汇总为独立清晰的待办视图，避免被普通进度日志淹没。
+- **原单追加协调重绑与跨端回执一致**：在原需求继续追加要求或修改范围时，可靠重绑对应协调与执行上下文，保留历史交付与断点；桌面端、HUD 与外部渠道保持同一权威决策与渠道回执状态，防止错单或过时回执覆盖。
+- **HUD 实时任务摘要与随包渠道独立运行**：HUD 折叠态与展开态升级为实时多单任务摘要（展示活跃任务、等待与待决策计数，自动脱敏本机路径与敏感凭据）；随包外部渠道插件完成自包含打包，脱离源码目录亦可直接加载运行。
+- **macOS 同框架增量升级**：2.3.13 及之后版本的 macOS 在运行框架指纹匹配时，应用内更新将优先下载小体积增量更新包并校验安装；框架不匹配或校验异常时自动安全回退完整安装包。
 
 <a id="release-2313"></a>
 
@@ -373,7 +383,7 @@ ACP 操作完成后会另开只读会话，核对目标、环境、操作编号�
 3. 仓库助手「在已授权的项目目录确认测试命令和可用工具，说明能拿到什么证据。」
 4. 需求助手「帮我把验收标准逐条写清，关联能确认的测试名称，选队预览。建单后只查状态，不替我确认交付。」
 
-请使用与 App 配套的 [2.3.13 Skill 和手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.3.13/relayNeuron-Guides-2.3.13.zip)。下文历史发行链接只对应标注的旧版本。升级前备份原应用、Skill 和数据目录，关闭正在运行的任务和窗口后替换应用，保留原数据路径。
+请使用与 App 配套的 [2.3.14 Skill 和手册](https://github.com/YTY-cloud/relayNeuron/releases/download/v2.3.14/relayNeuron-Guides-2.3.14.zip)。下文历史发行链接只对应标注的旧版本。升级前备份原应用、Skill 和数据目录，关闭正在运行的任务和窗口后替换应用，保留原数据路径。
 
 ## 1　安装与升级
 
@@ -383,8 +393,8 @@ ACP 操作完成后会另开只读会话，核对目标、环境、操作编号�
 
 本版面向 64 位 Intel 或 AMD 电脑，尚未在 Windows 真机验证安装、启动、CLI 对话或升级。不提供 32 位或 Windows ARM 原生包。
 
-1. 在「设置 → 系统 → 系统信息」确认是 x64 处理器。从 [发行页](https://github.com/YTY-cloud/relayNeuron/releases) 下载 `relayNeuron-Local-2.3.13-Windows-x64-Setup.exe` 和 `SHA256-Windows-x64.txt`。
-2. 在下载目录打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 .\relayNeuron-Local-2.3.13-Windows-x64-Setup.exe`，逐位对照校验文件。校验不一致时不要运行。
+1. 在「设置 → 系统 → 系统信息」确认是 x64 处理器。从 [发行页](https://github.com/YTY-cloud/relayNeuron/releases) 下载 `relayNeuron-Local-2.3.14-Windows-x64-Setup.exe` 和 `SHA256-Windows-x64.txt`。
+2. 在下载目录打开 PowerShell，运行 `Get-FileHash -Algorithm SHA256 .\relayNeuron-Local-2.3.14-Windows-x64-Setup.exe`，逐位对照校验文件。校验不一致时不要运行。
 3. 双击 EXE，按当前用户安装，完成后从开始菜单启动。安装程序没有 Authenticode 代码签名。系统如提示未知发布者或阻止执行，请停止安装并联系管理员。不要关闭系统防护。
 4. 选择团队模板。仅聊天可以使用已登录的本机 CLI 或兼容 API。要用 AutoDev，请安装 Git for Windows 和项目所需的测试工具，确认终端可执行 `git --version`。通过 npm 安装的 CLI 还需要可用的 Node.js。工具安装或 PATH 修改后，重启应用。
 5. 在「模型 → 沿用本机配置」点击「一键添加全部」。支持原生 EXE 及常规 npm 安装的 Claude Code、Codex CLI。通过 CC Switch 切换已生效方案后，下一次请求跟随对应 CLI。桌面内置 CLI 仅在可识别安装目录时显示，未找到时可使用终端版。用 Ctrl + J 搜索会话。
@@ -397,8 +407,8 @@ ACP 操作完成后会另开只读会话，核对目标、环境、操作编号�
 
 | 关于本机     | 应用安装包                                | 校验文件         |
 | ------------ | ----------------------------------------- | ---------------- |
-| Apple M 系列 | `relayNeuron-Local-2.3.13-macOS-arm64.zip` | `SHA256.txt`     |
-| Intel 处理器 | `relayNeuron-Local-2.3.13-macOS-x64.zip`   | `SHA256-x64.txt` |
+| Apple M 系列 | `relayNeuron-Local-2.3.14-macOS-arm64.zip` | `SHA256.txt`     |
+| Intel 处理器 | `relayNeuron-Local-2.3.14-macOS-x64.zip`   | `SHA256-x64.txt` |
 
 1. 打开 [发行页](https://github.com/YTY-cloud/relayNeuron/releases)，按上表在 Assets 中选择对应安装包与校验文件。源码压缩包不含可直接启动的应用。
 2. 将两个文件放在同一个文件夹，在该目录打开终端。Apple 芯片执行 `shasum -a 256 -c SHA256.txt`，Intel 执行 `shasum -a 256 -c SHA256-x64.txt`。看到文件名和 `OK` 后解压，把 **relayNeuron Local.app** 拖到「应用程序」。解压后应只有这一个应用。启动后点菜单栏「帮助 → 使用指南」即可打开随包附带的离线教程。
